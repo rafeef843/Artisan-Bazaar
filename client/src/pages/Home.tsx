@@ -202,7 +202,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Bazaars Section */}
+      {/* Upcoming Bazaars Section */}
       <section className="py-20 bg-secondary/30">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -230,7 +230,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {bazars?.map((bazar, idx) => (
+              {bazars?.filter(b => !b.isPast).map((bazar, idx) => (
                 <motion.div
                   key={bazar.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -270,6 +270,69 @@ export default function Home() {
                         </span>
                       </div>
                     </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Past Bazaars Gallery Section */}
+      <section className="py-20 bg-background">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-4xl font-bold mb-4 text-foreground">
+              {language === "en" ? "Memories from Past Events" : "ذكريات من الأحداث السابقة"}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {language === "en"
+                ? "Check out photos and memories from our past bazaars and markets!"
+                : "شاهد الصور والذكريات من أسواقنا والمعارض السابقة!"}
+            </p>
+          </motion.div>
+
+          {bazarsLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="bg-card rounded-2xl h-56 animate-pulse border border-border/50" />
+              ))}
+            </div>
+          ) : bazars?.filter(b => b.isPast).length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground text-lg">
+                {language === "en" ? "No past events yet. Check back soon!" : "لا توجد أحداث سابقة حتى الآن. عودوا قريباً!"}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {bazars?.filter(b => b.isPast).map((bazar, idx) => (
+                <motion.div
+                  key={bazar.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.05, duration: 0.4 }}
+                  viewport={{ once: true }}
+                  className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
+                >
+                  <img 
+                    src={bazar.image} 
+                    alt={language === "en" ? bazar.nameEn : bazar.nameAr}
+                    className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+                    <h3 className="text-white font-bold text-lg mb-1">
+                      {language === "en" ? bazar.nameEn : bazar.nameAr}
+                    </h3>
+                    <p className="text-white/80 text-sm">
+                      {language === "en" ? bazar.dateEn : bazar.dateAr}
+                    </p>
                   </div>
                 </motion.div>
               ))}

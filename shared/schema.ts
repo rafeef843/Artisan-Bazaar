@@ -39,6 +39,7 @@ export const bazars = pgTable("bazars", {
   dateEn: text("date_en").notNull(),
   dateAr: text("date_ar").notNull(),
   image: text("image").notNull(),
+  isPast: boolean("is_past").default(false),
 });
 
 export const insertProductSchema = createInsertSchema(products).omit({ id: true });
