@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertProductSchema, insertOrderSchema, products, orders } from './schema';
+import { insertProductSchema, insertOrderSchema, insertBazarSchema, products, orders, bazars } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -43,6 +43,15 @@ export const api = {
       responses: {
         201: z.custom<typeof orders.$inferSelect>(),
         400: errorSchemas.validation,
+      },
+    },
+  },
+  bazars: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/bazars',
+      responses: {
+        200: z.array(z.custom<typeof bazars.$inferSelect>()),
       },
     },
   },

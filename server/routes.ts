@@ -7,6 +7,31 @@ import { z } from "zod";
 async function seedDatabase() {
   const existing = await storage.getProducts();
   if (existing.length === 0) {
+    const seedBazars = [
+      {
+        nameEn: "Crafts & Markets Fair",
+        nameAr: "معرض الحرف واليدويات",
+        descriptionEn: "Annual crafts festival showcasing handmade items from local artisans.",
+        descriptionAr: "مهرجان الحرف السنوي يعرض الأشياء المصنوعة يدويًا من الحرفيين المحليين.",
+        locationEn: "Downtown Community Center, Main Hall",
+        locationAr: "مركز المجتمع في وسط المدينة، الصالة الرئيسية",
+        dateEn: "March 15 - 17, 2024",
+        dateAr: "١٥ - ١٧ مارس ٢٠٢٤",
+        image: "https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=800"
+      },
+      {
+        nameEn: "Spring Gift Bazaar",
+        nameAr: "بازار الهدايا الربيعي",
+        descriptionEn: "Seasonal bazaar featuring unique gifts and handcrafted goods.",
+        descriptionAr: "بازار موسمي يعرض هدايا فريدة وسلع مصنوعة يدويًا.",
+        locationEn: "Central Market Square",
+        locationAr: "ساحة السوق المركزية",
+        dateEn: "April 1 - 8, 2024",
+        dateAr: "١ - ٨ أبريل ٢٠٢٤",
+        image: "https://images.unsplash.com/photo-1609708536573-bc67cbbf1d7e?w=800"
+      }
+    ];
+
     const seedProducts = [
       {
         nameEn: "Blue Ocean Resin Tray",
@@ -69,7 +94,10 @@ async function seedDatabase() {
     for (const p of seedProducts) {
       await storage.createProduct(p);
     }
-    console.log("Seeded database with products");
+    for (const b of seedBazars) {
+      await storage.createBazar(b);
+    }
+    console.log("Seeded database with products and bazars");
   }
 }
 
@@ -107,6 +135,11 @@ export async function registerRoutes(
       }
       throw err;
     }
+  });
+
+  app.get(api.bazars.list.path, async (req, res) => {
+    const allBazars = await storage.getBazars();
+    res.json(allBazars);
   });
 
   return httpServer;

@@ -28,13 +28,29 @@ export const orders = pgTable("orders", {
   items: jsonb("items").notNull(), // Array of { productId, quantity, customization }
 });
 
+export const bazars = pgTable("bazars", {
+  id: serial("id").primaryKey(),
+  nameEn: text("name_en").notNull(),
+  nameAr: text("name_ar").notNull(),
+  descriptionEn: text("description_en").notNull(),
+  descriptionAr: text("description_ar").notNull(),
+  locationEn: text("location_en").notNull(),
+  locationAr: text("location_ar").notNull(),
+  dateEn: text("date_en").notNull(),
+  dateAr: text("date_ar").notNull(),
+  image: text("image").notNull(),
+});
+
 export const insertProductSchema = createInsertSchema(products).omit({ id: true });
 export const insertOrderSchema = createInsertSchema(orders).omit({ id: true, status: true });
+export const insertBazarSchema = createInsertSchema(bazars).omit({ id: true });
 
 export type Product = typeof products.$inferSelect;
 export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
+export type Bazar = typeof bazars.$inferSelect;
+export type InsertBazar = z.infer<typeof insertBazarSchema>;
 
 export type CartItem = {
   product: Product;

@@ -1,4 +1,4 @@
-import { products, orders, type Product, type InsertProduct, type Order, type InsertOrder } from "@shared/schema";
+import { products, orders, bazars, type Product, type InsertProduct, type Order, type InsertOrder, type Bazar, type InsertBazar } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -7,6 +7,8 @@ export interface IStorage {
   getProduct(id: number): Promise<Product | undefined>;
   createOrder(order: InsertOrder): Promise<Order>;
   createProduct(product: InsertProduct): Promise<Product>;
+  getBazars(): Promise<Bazar[]>;
+  createBazar(bazar: InsertBazar): Promise<Bazar>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -30,6 +32,15 @@ export class DatabaseStorage implements IStorage {
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const [product] = await db.insert(products).values(insertProduct).returning();
     return product;
+  }
+
+  async getBazars(): Promise<Bazar[]> {
+    return await db.select().from(bazars);
+  }
+
+  async createBazar(insertBazar: InsertBazar): Promise<Bazar> {
+    const [bazar] = await db.insert(bazars).values(insertBazar).returning();
+    return bazar;
   }
 }
 
