@@ -2,12 +2,14 @@ import { useLanguage } from "@/hooks/use-language";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useProducts } from "@/hooks/use-products";
+import { useBazars } from "@/hooks/use-bazars";
 import { ProductCard } from "@/components/ProductCard";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import { ArrowRight, ArrowLeft, MapPin, Calendar } from "lucide-react";
 
 export default function Home() {
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, language } = useLanguage();
   const { data: products, isLoading } = useProducts();
+  const { data: bazars, isLoading: bazarsLoading } = useBazars();
 
   // Featured categories with unsplash images
   const categories = [
@@ -133,6 +135,146 @@ export default function Home() {
               {t("cat.all")}
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* About Us Section */}
+      <section className="py-20 bg-white">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <h2 className="text-4xl font-bold text-foreground">
+                {language === "en" ? "About Us" : "من نحن"}
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                {language === "en" 
+                  ? "We craft beautiful handmade gifts with love and attention to detail. Each piece is uniquely created to bring joy and warmth to your special moments."
+                  : "نحن نصنع هدايا يدوية جميلة بحب واهتمام بالتفاصيل. كل قطعة تُصنع بشكل فريد لتجلب الفرح والدفء إلى لحظاتك الخاصة."}
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                {language === "en"
+                  ? "From resin art to crochet masterpieces, every creation reflects our passion for handcrafted excellence and sustainable artistry."
+                  : "من فن الريزين إلى روائع الكروشيه، كل إنشاء يعكس شغفنا بالتميز المصنوع يدويًا والفنية المستدامة."}
+              </p>
+              <div className="flex gap-4 pt-4">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary mb-1">100+</div>
+                  <p className="text-sm text-muted-foreground">
+                    {language === "en" ? "Happy Customers" : "عملاء سعداء"}
+                  </p>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary mb-1">500+</div>
+                  <p className="text-sm text-muted-foreground">
+                    {language === "en" ? "Items Created" : "عناصر تم إنشاؤها"}
+                  </p>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary mb-1">5+</div>
+                  <p className="text-sm text-muted-foreground">
+                    {language === "en" ? "Years Experience" : "سنوات من الخبرة"}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: isRTL ? -20 : 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="relative aspect-square rounded-2xl overflow-hidden shadow-xl"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800"
+                alt="Handmade crafts"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bazaars Section */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-4xl font-bold mb-4 text-foreground">
+              {language === "en" ? "Where to Find Us" : "أين تجدنا"}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {language === "en"
+                ? "Visit us at these amazing bazaars and markets to see our products up close!"
+                : "زرنا في هذه الأسواق والمعارض الرائعة لترى منتجاتنا عن قرب!"}
+            </p>
+          </motion.div>
+
+          {bazarsLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[1, 2].map((i) => (
+                <div key={i} className="bg-card rounded-2xl h-64 animate-pulse border border-border/50" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {bazars?.map((bazar, idx) => (
+                <motion.div
+                  key={bazar.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1, duration: 0.5 }}
+                  viewport={{ once: true }}
+                  className="bg-card rounded-2xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl transition-all duration-300 group"
+                >
+                  <div className="relative aspect-video overflow-hidden">
+                    <img 
+                      src={bazar.image} 
+                      alt={language === "en" ? bazar.nameEn : bazar.nameAr}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
+                  </div>
+
+                  <div className="p-6">
+                    <h3 className="text-2xl font-bold mb-2 text-foreground">
+                      {language === "en" ? bazar.nameEn : bazar.nameAr}
+                    </h3>
+                    <p className="text-muted-foreground mb-4">
+                      {language === "en" ? bazar.descriptionEn : bazar.descriptionAr}
+                    </p>
+
+                    <div className="space-y-3 pt-4 border-t border-border/50">
+                      <div className="flex items-start gap-3">
+                        <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                        <span className="text-foreground font-medium">
+                          {language === "en" ? bazar.locationEn : bazar.locationAr}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Calendar className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                        <span className="text-foreground font-medium">
+                          {language === "en" ? bazar.dateEn : bazar.dateAr}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

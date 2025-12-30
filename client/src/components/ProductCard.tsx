@@ -2,8 +2,6 @@ import { Link } from "wouter";
 import { type Product } from "@shared/schema";
 import { useLanguage } from "@/hooks/use-language";
 import { motion } from "framer-motion";
-import { ShoppingCart } from "lucide-react";
-import { useCart } from "@/hooks/use-cart";
 
 interface ProductCardProps {
   product: Product;
@@ -11,9 +9,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { language, t } = useLanguage();
-  const { addToCart } = useCart();
 
   const name = language === "en" ? product.nameEn : product.nameAr;
+  const categoryName = language === "en" 
+    ? product.category 
+    : t(`cat.${product.category.toLowerCase()}`);
   const price = (product.price / 100).toFixed(2);
   
   // Use first image or placeholder
@@ -45,21 +45,14 @@ export function ProductCard({ product }: ProductCardProps) {
             </Link>
           </h3>
           <p className="text-muted-foreground text-sm mb-3">
-            {language === "en" ? product.category : t(`cat.${product.category.toLowerCase()}`)}
+            {categoryName}
           </p>
         </div>
         
-        <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50">
+        <div className="mt-4 pt-4 border-t border-border/50">
           <span className="text-xl font-bold text-primary font-mono">
             ${price}
           </span>
-          <button
-            onClick={() => addToCart(product, 1)}
-            className="p-2.5 rounded-xl bg-secondary text-foreground hover:bg-primary hover:text-white transition-all active:scale-95"
-            aria-label={t("product.addToCart")}
-          >
-            <ShoppingCart className="w-5 h-5" />
-          </button>
         </div>
       </div>
     </motion.div>
